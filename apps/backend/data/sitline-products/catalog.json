@@ -1,0 +1,938 @@
+{
+  "categories": [
+    "chandeliers-pendant-lights",
+    "wall-lights",
+    "wall-clocks-mirrors",
+    "salon-furniture",
+    "office-chairs",
+    "cafe-lounge-seating",
+    "executive-tables-storage",
+    "home-temples",
+    "decor-sculptures",
+    "fountains",
+    "artificial-plants-planters"
+  ],
+  "products": [
+    {
+      "handle": "gold-chandelier-with-cream-fabric-shades",
+      "title": "Gold Chandelier with Cream Fabric Shades",
+      "category": "chandeliers-pendant-lights",
+      "images": [
+        "gold-chandelier-with-cream-fabric-shades/1.webp"
+      ]
+    },
+    {
+      "handle": "crystal-candle-chandelier",
+      "title": "Crystal Candle Chandelier",
+      "category": "chandeliers-pendant-lights",
+      "images": [
+        "crystal-candle-chandelier/1.webp"
+      ]
+    },
+    {
+      "handle": "tiered-crystal-cascade-chandelier",
+      "title": "Tiered Crystal Cascade Chandelier",
+      "category": "chandeliers-pendant-lights",
+      "images": [
+        "tiered-crystal-cascade-chandelier/1.webp"
+      ]
+    },
+    {
+      "handle": "amber-crystal-linear-pendant",
+      "title": "Amber Crystal Linear Pendant",
+      "category": "chandeliers-pendant-lights",
+      "images": [
+        "amber-crystal-linear-pendant/1.webp",
+        "amber-crystal-linear-pendant/2.webp",
+        "amber-crystal-linear-pendant/3.webp"
+      ]
+    },
+    {
+      "handle": "oval-crystal-led-ceiling-light",
+      "title": "Oval Crystal LED Ceiling Light",
+      "category": "chandeliers-pendant-lights",
+      "images": [
+        "oval-crystal-led-ceiling-light/1.webp"
+      ]
+    },
+    {
+      "handle": "opal-globe-sputnik-chandelier",
+      "title": "Opal Globe Sputnik Chandelier",
+      "category": "chandeliers-pendant-lights",
+      "images": [
+        "opal-globe-sputnik-chandelier/1.webp",
+        "opal-globe-sputnik-chandelier/2.webp",
+        "opal-globe-sputnik-chandelier/3.webp"
+      ]
+    },
+    {
+      "handle": "opal-globe-gold-branch-chandelier",
+      "title": "Opal Globe Gold Branch Chandelier",
+      "category": "chandeliers-pendant-lights",
+      "images": [
+        "opal-globe-gold-branch-chandelier/1.webp"
+      ]
+    },
+    {
+      "handle": "gold-ribbon-ring-led-pendant",
+      "title": "Gold Ribbon Ring LED Pendant",
+      "category": "chandeliers-pendant-lights",
+      "images": [
+        "gold-ribbon-ring-led-pendant/1.webp"
+      ]
+    },
+    {
+      "handle": "crystal-drop-cluster-pendant",
+      "title": "Crystal Drop Cluster Pendant",
+      "category": "chandeliers-pendant-lights",
+      "images": [
+        "crystal-drop-cluster-pendant/1.webp",
+        "crystal-drop-cluster-pendant/2.webp",
+        "crystal-drop-cluster-pendant/3.webp"
+      ]
+    },
+    {
+      "handle": "led-crystal-double-ring-chandelier",
+      "title": "LED Crystal Double Ring Chandelier",
+      "category": "chandeliers-pendant-lights",
+      "images": [
+        "led-crystal-double-ring-chandelier/1.webp",
+        "led-crystal-double-ring-chandelier/2.webp",
+        "led-crystal-double-ring-chandelier/3.webp"
+      ]
+    },
+    {
+      "handle": "round-crystal-gold-ceiling-chandelier",
+      "title": "Round Crystal Gold Ceiling Chandelier",
+      "category": "chandeliers-pendant-lights",
+      "images": [
+        "round-crystal-gold-ceiling-chandelier/1.webp",
+        "round-crystal-gold-ceiling-chandelier/2.webp",
+        "round-crystal-gold-ceiling-chandelier/3.webp",
+        "round-crystal-gold-ceiling-chandelier/4.webp",
+        "round-crystal-gold-ceiling-chandelier/5.webp"
+      ]
+    },
+    {
+      "handle": "black-cutwork-cylinder-pendant-cluster",
+      "title": "Black Cutwork Cylinder Pendant Cluster",
+      "category": "chandeliers-pendant-lights",
+      "images": [
+        "black-cutwork-cylinder-pendant-cluster/1.webp",
+        "black-cutwork-cylinder-pendant-cluster/2.webp",
+        "black-cutwork-cylinder-pendant-cluster/3.webp",
+        "black-cutwork-cylinder-pendant-cluster/4.webp",
+        "black-cutwork-cylinder-pendant-cluster/5.webp"
+      ]
+    },
+    {
+      "handle": "black-and-gold-dome-pendant-cluster",
+      "title": "Black and Gold Dome Pendant Cluster",
+      "category": "chandeliers-pendant-lights",
+      "images": [
+        "black-and-gold-dome-pendant-cluster/1.webp",
+        "black-and-gold-dome-pendant-cluster/2.webp",
+        "black-and-gold-dome-pendant-cluster/3.webp",
+        "black-and-gold-dome-pendant-cluster/4.webp"
+      ]
+    },
+    {
+      "handle": "black-cube-cage-pendant",
+      "title": "Black Cube Cage Pendant",
+      "category": "chandeliers-pendant-lights",
+      "images": [
+        "black-cube-cage-pendant/1.webp",
+        "black-cube-cage-pendant/2.webp",
+        "black-cube-cage-pendant/3.webp"
+      ]
+    },
+    {
+      "handle": "geometric-laser-cut-pendant",
+      "title": "Geometric Laser-Cut Pendant",
+      "category": "chandeliers-pendant-lights",
+      "images": [
+        "geometric-laser-cut-pendant/1.webp",
+        "geometric-laser-cut-pendant/2.webp"
+      ]
+    },
+    {
+      "handle": "rose-stone-globe-gold-light",
+      "title": "Rose Stone Globe Gold Light",
+      "category": "chandeliers-pendant-lights",
+      "images": [
+        "rose-stone-globe-gold-light/1.webp",
+        "rose-stone-globe-gold-light/2.webp"
+      ]
+    },
+    {
+      "handle": "wooden-cage-pendant",
+      "title": "Wooden Cage Pendant",
+      "category": "chandeliers-pendant-lights",
+      "images": [
+        "wooden-cage-pendant/1.webp",
+        "wooden-cage-pendant/2.webp",
+        "wooden-cage-pendant/3.webp",
+        "wooden-cage-pendant/4.webp"
+      ]
+    },
+    {
+      "handle": "rock-shape-black-pendant",
+      "title": "Rock Shape Black Pendant",
+      "category": "chandeliers-pendant-lights",
+      "images": [
+        "rock-shape-black-pendant/1.webp"
+      ]
+    },
+    {
+      "handle": "classic-dome-pendant-light",
+      "title": "Classic Dome Pendant Light",
+      "category": "chandeliers-pendant-lights",
+      "images": [
+        "classic-dome-pendant-light/1.webp",
+        "classic-dome-pendant-light/2.webp",
+        "classic-dome-pendant-light/3.webp",
+        "classic-dome-pendant-light/4.webp"
+      ]
+    },
+    {
+      "handle": "smoked-glass-pendant",
+      "title": "Smoked Glass Pendant",
+      "category": "chandeliers-pendant-lights",
+      "images": [
+        "smoked-glass-pendant/1.webp"
+      ]
+    },
+    {
+      "handle": "crystal-infinity-led-light",
+      "title": "Crystal Infinity LED Light",
+      "category": "chandeliers-pendant-lights",
+      "images": [
+        "crystal-infinity-led-light/1.webp"
+      ]
+    },
+    {
+      "handle": "gold-mesh-bottle-pendant-cluster",
+      "title": "Gold Mesh Bottle Pendant Cluster",
+      "category": "chandeliers-pendant-lights",
+      "images": [
+        "gold-mesh-bottle-pendant-cluster/1.webp",
+        "gold-mesh-bottle-pendant-cluster/2.webp",
+        "gold-mesh-bottle-pendant-cluster/3.webp",
+        "gold-mesh-bottle-pendant-cluster/4.webp"
+      ]
+    },
+    {
+      "handle": "gold-square-frame-led-chandelier",
+      "title": "Gold Square Frame LED Chandelier",
+      "category": "chandeliers-pendant-lights",
+      "images": [
+        "gold-square-frame-led-chandelier/1.webp",
+        "gold-square-frame-led-chandelier/2.webp"
+      ]
+    },
+    {
+      "handle": "linear-brass-tube-led-pendant",
+      "title": "Linear Brass Tube LED Pendant",
+      "category": "chandeliers-pendant-lights",
+      "images": [
+        "linear-brass-tube-led-pendant/1.webp",
+        "linear-brass-tube-led-pendant/2.webp",
+        "linear-brass-tube-led-pendant/3.webp",
+        "linear-brass-tube-led-pendant/4.webp"
+      ]
+    },
+    {
+      "handle": "spiral-led-pendant",
+      "title": "Spiral LED Pendant",
+      "category": "chandeliers-pendant-lights",
+      "images": [
+        "spiral-led-pendant/1.webp",
+        "spiral-led-pendant/2.webp",
+        "spiral-led-pendant/3.webp"
+      ]
+    },
+    {
+      "handle": "globe-wave-pendant",
+      "title": "Globe Wave Pendant",
+      "category": "chandeliers-pendant-lights",
+      "images": [
+        "globe-wave-pendant/1.webp",
+        "globe-wave-pendant/2.webp"
+      ]
+    },
+    {
+      "handle": "minimal-cylinder-wall-light",
+      "title": "Minimal Cylinder Wall Light",
+      "category": "wall-lights",
+      "images": [
+        "minimal-cylinder-wall-light/1.webp"
+      ]
+    },
+    {
+      "handle": "opal-triple-globe-wall-light",
+      "title": "Opal Triple Globe Wall Light",
+      "category": "wall-lights",
+      "images": [
+        "opal-triple-globe-wall-light/1.webp"
+      ]
+    },
+    {
+      "handle": "linear-ring-wall-light",
+      "title": "Linear Ring Wall Light",
+      "category": "wall-lights",
+      "images": [
+        "linear-ring-wall-light/1.webp"
+      ]
+    },
+    {
+      "handle": "golden-bird-wall-light",
+      "title": "Golden Bird Wall Light",
+      "category": "wall-lights",
+      "images": [
+        "golden-bird-wall-light/1.webp",
+        "golden-bird-wall-light/2.webp",
+        "golden-bird-wall-light/3.webp"
+      ]
+    },
+    {
+      "handle": "crystal-swirl-wall-light",
+      "title": "Crystal Swirl Wall Light",
+      "category": "wall-lights",
+      "images": [
+        "crystal-swirl-wall-light/1.webp"
+      ]
+    },
+    {
+      "handle": "crystal-butterfly-wall-light",
+      "title": "Crystal Butterfly Wall Light",
+      "category": "wall-lights",
+      "images": [
+        "crystal-butterfly-wall-light/1.webp",
+        "crystal-butterfly-wall-light/2.webp"
+      ]
+    },
+    {
+      "handle": "glass-canopy-brass-wall-light",
+      "title": "Glass Canopy Brass Wall Light",
+      "category": "wall-lights",
+      "images": [
+        "glass-canopy-brass-wall-light/1.webp"
+      ]
+    },
+    {
+      "handle": "golden-floral-wall-clock-set",
+      "title": "Golden Floral Wall Clock Set",
+      "category": "wall-clocks-mirrors",
+      "images": [
+        "golden-floral-wall-clock-set/1.webp",
+        "golden-floral-wall-clock-set/2.webp",
+        "golden-floral-wall-clock-set/3.webp"
+      ]
+    },
+    {
+      "handle": "white-and-gold-floral-wall-clock",
+      "title": "White and Gold Floral Wall Clock",
+      "category": "wall-clocks-mirrors",
+      "images": [
+        "white-and-gold-floral-wall-clock/1.webp"
+      ]
+    },
+    {
+      "handle": "white-flower-and-butterfly-wall-art",
+      "title": "White Flower and Butterfly Wall Art",
+      "category": "wall-clocks-mirrors",
+      "images": [
+        "white-flower-and-butterfly-wall-art/1.webp"
+      ]
+    },
+    {
+      "handle": "silver-skeleton-gear-wall-clock",
+      "title": "Silver Skeleton Gear Wall Clock",
+      "category": "wall-clocks-mirrors",
+      "images": [
+        "silver-skeleton-gear-wall-clock/1.webp",
+        "silver-skeleton-gear-wall-clock/2.webp"
+      ]
+    },
+    {
+      "handle": "gold-roman-skeleton-wall-clock",
+      "title": "Gold Roman Skeleton Wall Clock",
+      "category": "wall-clocks-mirrors",
+      "images": [
+        "gold-roman-skeleton-wall-clock/1.webp",
+        "gold-roman-skeleton-wall-clock/2.webp"
+      ]
+    },
+    {
+      "handle": "round-gold-frame-wall-mirror",
+      "title": "Round Gold Frame Wall Mirror",
+      "category": "wall-clocks-mirrors",
+      "images": [
+        "round-gold-frame-wall-mirror/1.webp",
+        "round-gold-frame-wall-mirror/2.webp"
+      ]
+    },
+    {
+      "handle": "egg-shape-floral-wall-mirror",
+      "title": "Egg Shape Floral Wall Mirror",
+      "category": "wall-clocks-mirrors",
+      "images": [
+        "egg-shape-floral-wall-mirror/1.webp"
+      ]
+    },
+    {
+      "handle": "gold-floral-petal-mirror",
+      "title": "Gold Floral Petal Mirror",
+      "category": "wall-clocks-mirrors",
+      "images": [
+        "gold-floral-petal-mirror/1.webp"
+      ]
+    },
+    {
+      "handle": "golden-butterfly-wing-mirror",
+      "title": "Golden Butterfly Wing Mirror",
+      "category": "wall-clocks-mirrors",
+      "images": [
+        "golden-butterfly-wing-mirror/1.webp",
+        "golden-butterfly-wing-mirror/2.webp"
+      ]
+    },
+    {
+      "handle": "metal-flower-and-plate-wall-decor",
+      "title": "Metal Flower and Plate Wall Decor",
+      "category": "wall-clocks-mirrors",
+      "images": [
+        "metal-flower-and-plate-wall-decor/1.webp"
+      ]
+    },
+    {
+      "handle": "gold-luggage-style-salon-trolley",
+      "title": "Gold Luggage-Style Salon Trolley",
+      "category": "salon-furniture",
+      "images": [
+        "gold-luggage-style-salon-trolley/1.webp",
+        "gold-luggage-style-salon-trolley/2.webp"
+      ]
+    },
+    {
+      "handle": "wooden-three-tier-trolley",
+      "title": "Wooden Three-Tier Trolley",
+      "category": "salon-furniture",
+      "images": [
+        "wooden-three-tier-trolley/1.webp"
+      ]
+    },
+    {
+      "handle": "professional-salon-trolley",
+      "title": "Professional Salon Trolley",
+      "category": "salon-furniture",
+      "images": [
+        "professional-salon-trolley/1.webp",
+        "professional-salon-trolley/2.webp"
+      ]
+    },
+    {
+      "handle": "black-shampoo-chair",
+      "title": "Black Shampoo Chair",
+      "category": "salon-furniture",
+      "images": [
+        "black-shampoo-chair/1.webp",
+        "black-shampoo-chair/2.webp"
+      ]
+    },
+    {
+      "handle": "orange-shampoo-station",
+      "title": "Orange Shampoo Station",
+      "category": "salon-furniture",
+      "images": [
+        "orange-shampoo-station/1.webp",
+        "orange-shampoo-station/2.webp",
+        "orange-shampoo-station/3.webp"
+      ]
+    },
+    {
+      "handle": "tan-and-cream-diamond-salon-chair",
+      "title": "Tan and Cream Diamond Salon Chair",
+      "category": "salon-furniture",
+      "images": [
+        "tan-and-cream-diamond-salon-chair/1.webp",
+        "tan-and-cream-diamond-salon-chair/2.webp"
+      ]
+    },
+    {
+      "handle": "black-diamond-quilted-salon-chair",
+      "title": "Black Diamond-Quilted Salon Chair",
+      "category": "salon-furniture",
+      "images": [
+        "black-diamond-quilted-salon-chair/1.webp",
+        "black-diamond-quilted-salon-chair/2.webp",
+        "black-diamond-quilted-salon-chair/3.webp"
+      ]
+    },
+    {
+      "handle": "salon-chair-with-headrest",
+      "title": "Salon Chair with Headrest",
+      "category": "salon-furniture",
+      "images": [
+        "salon-chair-with-headrest/1.webp",
+        "salon-chair-with-headrest/2.webp",
+        "salon-chair-with-headrest/3.webp",
+        "salon-chair-with-headrest/4.webp",
+        "salon-chair-with-headrest/5.webp"
+      ]
+    },
+    {
+      "handle": "executive-recliner-with-footrest",
+      "title": "Executive Recliner with Footrest",
+      "category": "office-chairs",
+      "images": [
+        "executive-recliner-with-footrest/1.webp"
+      ]
+    },
+    {
+      "handle": "brown-leather-office-chair",
+      "title": "Brown Leather Office Chair",
+      "category": "office-chairs",
+      "images": [
+        "brown-leather-office-chair/1.webp"
+      ]
+    },
+    {
+      "handle": "mesh-back-ergonomic-office-chair",
+      "title": "Mesh Back Ergonomic Office Chair",
+      "category": "office-chairs",
+      "images": [
+        "mesh-back-ergonomic-office-chair/1.webp"
+      ]
+    },
+    {
+      "handle": "mesh-back-visitor-chair",
+      "title": "Mesh Back Visitor Chair",
+      "category": "office-chairs",
+      "images": [
+        "mesh-back-visitor-chair/1.webp"
+      ]
+    },
+    {
+      "handle": "black-leather-visitor-chair",
+      "title": "Black Leather Visitor Chair",
+      "category": "office-chairs",
+      "images": [
+        "black-leather-visitor-chair/1.webp"
+      ]
+    },
+    {
+      "handle": "brown-high-back-office-chair",
+      "title": "Brown High-Back Office Chair",
+      "category": "office-chairs",
+      "images": [
+        "brown-high-back-office-chair/1.webp"
+      ]
+    },
+    {
+      "handle": "grey-tufted-executive-chair",
+      "title": "Grey Tufted Executive Chair",
+      "category": "office-chairs",
+      "images": [
+        "grey-tufted-executive-chair/1.webp"
+      ]
+    },
+    {
+      "handle": "tan-leather-boss-chair",
+      "title": "Tan Leather Boss Chair",
+      "category": "office-chairs",
+      "images": [
+        "tan-leather-boss-chair/1.webp"
+      ]
+    },
+    {
+      "handle": "mesh-office-chair-with-headrest",
+      "title": "Mesh Office Chair with Headrest",
+      "category": "office-chairs",
+      "images": [
+        "mesh-office-chair-with-headrest/1.webp"
+      ]
+    },
+    {
+      "handle": "grey-leather-executive-chair",
+      "title": "Grey Leather Executive Chair",
+      "category": "office-chairs",
+      "images": [
+        "grey-leather-executive-chair/1.webp",
+        "grey-leather-executive-chair/2.webp"
+      ]
+    },
+    {
+      "handle": "velvet-woven-back-bar-stool",
+      "title": "Velvet Woven-Back Bar Stool",
+      "category": "cafe-lounge-seating",
+      "images": [
+        "velvet-woven-back-bar-stool/1.webp",
+        "velvet-woven-back-bar-stool/2.webp",
+        "velvet-woven-back-bar-stool/3.webp"
+      ]
+    },
+    {
+      "handle": "black-adjustable-bar-stool",
+      "title": "Black Adjustable Bar Stool",
+      "category": "cafe-lounge-seating",
+      "images": [
+        "black-adjustable-bar-stool/1.webp"
+      ]
+    },
+    {
+      "handle": "red-perforated-bar-stool",
+      "title": "Red Perforated Bar Stool",
+      "category": "cafe-lounge-seating",
+      "images": [
+        "red-perforated-bar-stool/1.webp"
+      ]
+    },
+    {
+      "handle": "maroon-velvet-bar-chair",
+      "title": "Maroon Velvet Bar Chair",
+      "category": "cafe-lounge-seating",
+      "images": [
+        "maroon-velvet-bar-chair/1.webp"
+      ]
+    },
+    {
+      "handle": "metal-bar-stools",
+      "title": "Metal Bar Stools",
+      "category": "cafe-lounge-seating",
+      "images": [
+        "metal-bar-stools/1.webp"
+      ]
+    },
+    {
+      "handle": "grey-velvet-dining-chair",
+      "title": "Grey Velvet Dining Chair",
+      "category": "cafe-lounge-seating",
+      "images": [
+        "grey-velvet-dining-chair/1.webp"
+      ]
+    },
+    {
+      "handle": "tan-velvet-dining-chair",
+      "title": "Tan Velvet Dining Chair",
+      "category": "cafe-lounge-seating",
+      "images": [
+        "tan-velvet-dining-chair/1.webp"
+      ]
+    },
+    {
+      "handle": "rattan-cafe-chair",
+      "title": "Rattan Cafe Chair",
+      "category": "cafe-lounge-seating",
+      "images": [
+        "rattan-cafe-chair/1.webp"
+      ]
+    },
+    {
+      "handle": "brown-ribbed-accent-chair",
+      "title": "Brown Ribbed Accent Chair",
+      "category": "cafe-lounge-seating",
+      "images": [
+        "brown-ribbed-accent-chair/1.webp"
+      ]
+    },
+    {
+      "handle": "hanging-swing-chair",
+      "title": "Hanging Swing Chair",
+      "category": "cafe-lounge-seating",
+      "images": [
+        "hanging-swing-chair/1.webp"
+      ]
+    },
+    {
+      "handle": "teal-tub-armchair",
+      "title": "Teal Tub Armchair",
+      "category": "cafe-lounge-seating",
+      "images": [
+        "teal-tub-armchair/1.webp",
+        "teal-tub-armchair/2.webp"
+      ]
+    },
+    {
+      "handle": "cream-tub-chair",
+      "title": "Cream Tub Chair",
+      "category": "cafe-lounge-seating",
+      "images": [
+        "cream-tub-chair/1.webp"
+      ]
+    },
+    {
+      "handle": "glass-base-side-table",
+      "title": "Glass Base Side Table",
+      "category": "cafe-lounge-seating",
+      "images": [
+        "glass-base-side-table/1.webp",
+        "glass-base-side-table/2.webp"
+      ]
+    },
+    {
+      "handle": "executive-office-desk",
+      "title": "Executive Office Desk",
+      "category": "executive-tables-storage",
+      "images": [
+        "executive-office-desk/1.webp",
+        "executive-office-desk/2.webp",
+        "executive-office-desk/3.webp",
+        "executive-office-desk/4.webp",
+        "executive-office-desk/5.webp",
+        "executive-office-desk/6.webp"
+      ]
+    },
+    {
+      "handle": "curved-base-executive-table",
+      "title": "Curved Base Executive Table",
+      "category": "executive-tables-storage",
+      "images": [
+        "curved-base-executive-table/1.webp",
+        "curved-base-executive-table/2.webp"
+      ]
+    },
+    {
+      "handle": "open-shelf-storage-unit",
+      "title": "Open Shelf Storage Unit",
+      "category": "executive-tables-storage",
+      "images": [
+        "open-shelf-storage-unit/1.webp",
+        "open-shelf-storage-unit/2.webp"
+      ]
+    },
+    {
+      "handle": "marble-finish-cabinet-with-ganesha-cutwork",
+      "title": "Marble-Finish Cabinet with Ganesha Cutwork",
+      "category": "executive-tables-storage",
+      "images": [
+        "marble-finish-cabinet-with-ganesha-cutwork/1.webp",
+        "marble-finish-cabinet-with-ganesha-cutwork/2.webp",
+        "marble-finish-cabinet-with-ganesha-cutwork/3.webp",
+        "marble-finish-cabinet-with-ganesha-cutwork/4.webp"
+      ]
+    },
+    {
+      "handle": "wooden-home-temple-with-om-jali",
+      "title": "Wooden Home Temple with Om Jali",
+      "category": "home-temples",
+      "images": [
+        "wooden-home-temple-with-om-jali/1.webp",
+        "wooden-home-temple-with-om-jali/2.webp",
+        "wooden-home-temple-with-om-jali/3.webp",
+        "wooden-home-temple-with-om-jali/4.webp",
+        "wooden-home-temple-with-om-jali/5.webp"
+      ]
+    },
+    {
+      "handle": "marble-finish-mandir-with-om-and-led-light",
+      "title": "Marble-Finish Mandir with Om and LED Light",
+      "category": "home-temples",
+      "images": [
+        "marble-finish-mandir-with-om-and-led-light/1.webp"
+      ]
+    },
+    {
+      "handle": "white-rabbit-sculpture",
+      "title": "White Rabbit Sculpture",
+      "category": "decor-sculptures",
+      "images": [
+        "white-rabbit-sculpture/1.webp",
+        "white-rabbit-sculpture/2.webp"
+      ]
+    },
+    {
+      "handle": "grey-rabbit-pair-sculpture",
+      "title": "Grey Rabbit Pair Sculpture",
+      "category": "decor-sculptures",
+      "images": [
+        "grey-rabbit-pair-sculpture/1.webp"
+      ]
+    },
+    {
+      "handle": "panther-statue",
+      "title": "Panther Statue",
+      "category": "decor-sculptures",
+      "images": [
+        "panther-statue/1.webp",
+        "panther-statue/2.webp",
+        "panther-statue/3.webp"
+      ]
+    },
+    {
+      "handle": "reading-couple-sculpture",
+      "title": "Reading Couple Sculpture",
+      "category": "decor-sculptures",
+      "images": [
+        "reading-couple-sculpture/1.webp",
+        "reading-couple-sculpture/2.webp",
+        "reading-couple-sculpture/3.webp"
+      ]
+    },
+    {
+      "handle": "golden-sitting-figures",
+      "title": "Golden Sitting Figures",
+      "category": "decor-sculptures",
+      "images": [
+        "golden-sitting-figures/1.webp",
+        "golden-sitting-figures/2.webp",
+        "golden-sitting-figures/3.webp",
+        "golden-sitting-figures/4.webp"
+      ]
+    },
+    {
+      "handle": "bicycle-shelf-sculpture",
+      "title": "Bicycle Shelf Sculpture",
+      "category": "decor-sculptures",
+      "images": [
+        "bicycle-shelf-sculpture/1.webp"
+      ]
+    },
+    {
+      "handle": "red-athlete-sculpture",
+      "title": "Red Athlete Sculpture",
+      "category": "decor-sculptures",
+      "images": [
+        "red-athlete-sculpture/1.webp"
+      ]
+    },
+    {
+      "handle": "golden-flame-bust",
+      "title": "Golden Flame Bust",
+      "category": "decor-sculptures",
+      "images": [
+        "golden-flame-bust/1.webp"
+      ]
+    },
+    {
+      "handle": "colourful-face-vase",
+      "title": "Colourful Face Vase",
+      "category": "decor-sculptures",
+      "images": [
+        "colourful-face-vase/1.webp"
+      ]
+    },
+    {
+      "handle": "blue-and-gold-ganesha-statue",
+      "title": "Blue and Gold Ganesha Statue",
+      "category": "decor-sculptures",
+      "images": [
+        "blue-and-gold-ganesha-statue/1.webp"
+      ]
+    },
+    {
+      "handle": "buddha-water-fountain",
+      "title": "Buddha Water Fountain",
+      "category": "fountains",
+      "images": [
+        "buddha-water-fountain/1.webp"
+      ]
+    },
+    {
+      "handle": "meditating-figure-fountain",
+      "title": "Meditating Figure Fountain",
+      "category": "fountains",
+      "images": [
+        "meditating-figure-fountain/1.webp"
+      ]
+    },
+    {
+      "handle": "ganesha-led-wall-fountain",
+      "title": "Ganesha LED Wall Fountain",
+      "category": "fountains",
+      "images": [
+        "ganesha-led-wall-fountain/1.webp"
+      ]
+    },
+    {
+      "handle": "tree-root-buddha-fountain",
+      "title": "Tree Root Buddha Fountain",
+      "category": "fountains",
+      "images": [
+        "tree-root-buddha-fountain/1.webp"
+      ]
+    },
+    {
+      "handle": "rock-waterfall-fountain",
+      "title": "Rock Waterfall Fountain",
+      "category": "fountains",
+      "images": [
+        "rock-waterfall-fountain/1.webp"
+      ]
+    },
+    {
+      "handle": "tiered-stone-waterfall-fountain",
+      "title": "Tiered Stone Waterfall Fountain",
+      "category": "fountains",
+      "images": [
+        "tiered-stone-waterfall-fountain/1.webp"
+      ]
+    },
+    {
+      "handle": "gold-planter-set-with-stand",
+      "title": "Gold Planter Set with Stand",
+      "category": "artificial-plants-planters",
+      "images": [
+        "gold-planter-set-with-stand/1.webp",
+        "gold-planter-set-with-stand/2.webp"
+      ]
+    },
+    {
+      "handle": "black-and-gold-planter-on-stand",
+      "title": "Black and Gold Planter on Stand",
+      "category": "artificial-plants-planters",
+      "images": [
+        "black-and-gold-planter-on-stand/1.webp",
+        "black-and-gold-planter-on-stand/2.webp"
+      ]
+    },
+    {
+      "handle": "artificial-croton-plant",
+      "title": "Artificial Croton Plant",
+      "category": "artificial-plants-planters",
+      "images": [
+        "artificial-croton-plant/1.webp"
+      ]
+    },
+    {
+      "handle": "artificial-palm-in-black-planter",
+      "title": "Artificial Palm in Black Planter",
+      "category": "artificial-plants-planters",
+      "images": [
+        "artificial-palm-in-black-planter/1.webp"
+      ]
+    },
+    {
+      "handle": "artificial-fiddle-leaf-fig-plant",
+      "title": "Artificial Fiddle-Leaf Fig Plant",
+      "category": "artificial-plants-planters",
+      "images": [
+        "artificial-fiddle-leaf-fig-plant/1.webp"
+      ]
+    },
+    {
+      "handle": "tall-artificial-leaf-plant",
+      "title": "Tall Artificial Leaf Plant",
+      "category": "artificial-plants-planters",
+      "images": [
+        "tall-artificial-leaf-plant/1.webp"
+      ]
+    },
+    {
+      "handle": "artificial-green-plant",
+      "title": "Artificial Green Plant",
+      "category": "artificial-plants-planters",
+      "images": [
+        "artificial-green-plant/1.webp"
+      ]
+    },
+    {
+      "handle": "artificial-green-wall-panel",
+      "title": "Artificial Green Wall Panel",
+      "category": "artificial-plants-planters",
+      "images": [
+        "artificial-green-wall-panel/1.webp"
+      ]
+    }
+  ]
+}

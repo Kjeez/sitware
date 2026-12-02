@@ -1,0 +1,52 @@
+import { IS_STAGING, NOINDEX } from "@lib/site"
+import { getBaseURL } from "@lib/util/env"
+import { Metadata } from "next"
+import { Geist, Geist_Mono, Newsreader, Poppins } from "next/font/google"
+import "styles/globals.css"
+
+// Self-hosted at build time; the storefront exposes them as CSS variables.
+const sans = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" })
+const mono = Geist_Mono({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-geist-mono",
+  display: "swap",
+})
+const serif = Newsreader({
+  subsets: ["latin"],
+  weight: ["300", "400"],
+  style: ["normal", "italic"],
+  variable: "--font-newsreader",
+  display: "swap",
+})
+
+const poppins = Poppins({
+  subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-poppins",
+  display: "swap",
+})
+
+export const metadata: Metadata = {
+  metadataBase: new URL(getBaseURL()),
+  title: "SITLINE | Furniture. Seating. Interiors.",
+  description:
+    "SITLINE, Rohtak: furniture, seating, lighting and decor for offices, cafés, salons and homes. Manufacturer, wholesale and retail with pan-India shipping.",
+  openGraph: { siteName: "SITLINE", locale: "en_IN", type: "website" },
+  // NEXT_PUBLIC_STAGING=true keeps a staging deployment out of search results entirely.
+  ...(IS_STAGING ? { robots: NOINDEX } : {}),
+}
+
+export default function RootLayout(props: { children: React.ReactNode }) {
+  return (
+    <html
+      lang="en"
+      data-mode="light"
+      className={`${sans.variable} ${mono.variable} ${serif.variable} ${poppins.variable}`}
+    >
+      <body>
+        <main className="relative">{props.children}</main>
+      </body>
+    </html>
+  )
+}

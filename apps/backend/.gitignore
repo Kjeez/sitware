@@ -24,3 +24,5 @@ build
 !.yarn/versions
 
 .medusa
+# Medusa local file uploads (runtime output)
+/static

@@ -16,7 +16,8 @@
     "db:local:up": "powershell -NoProfile -File scripts/local-db.ps1 start",
     "db:local:down": "powershell -NoProfile -File scripts/local-db.ps1 stop",
     "backend:dev": "turbo dev --filter=@sitware/backend",
-    "storefront:dev": "turbo dev --filter=@sitware/storefront"
+    "storefront:dev": "turbo dev --filter=@sitware/storefront",
+    "sitline:dev": "turbo dev --filter=@sitline/storefront"
   },
   "pnpm": {
     "overrides": {

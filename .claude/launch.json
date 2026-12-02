@@ -1,0 +1,41 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "backend",
+      "runtimeExecutable": "corepack",
+      "runtimeArgs": [
+        "pnpm",
+        "--filter",
+        "@sitware/backend",
+        "dev"
+      ],
+      "port": 9000,
+      "autoPort": false
+    },
+    {
+      "name": "storefront",
+      "runtimeExecutable": "corepack",
+      "runtimeArgs": [
+        "pnpm",
+        "--filter",
+        "@sitware/storefront",
+        "dev"
+      ],
+      "port": 8000,
+      "autoPort": false
+    },
+    {
+      "name": "sitline",
+      "runtimeExecutable": "corepack",
+      "runtimeArgs": [
+        "pnpm",
+        "--filter",
+        "@sitline/storefront",
+        "dev"
+      ],
+      "port": 8001,
+      "autoPort": false
+    }
+  ]
+}

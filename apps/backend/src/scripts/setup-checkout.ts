@@ -15,6 +15,7 @@ import {
   linkSalesChannelsToApiKeyWorkflow,
   linkSalesChannelsToStockLocationWorkflow,
   updateRegionsWorkflow,
+  updateSalesChannelsWorkflow,
   updateShippingOptionsWorkflow,
   updateStoresWorkflow,
 } from "@medusajs/medusa/core-flows"
@@ -22,7 +23,7 @@ import {
 const STOCK_LOCATION_NAME = "Sitware Warehouse"
 const FULFILLMENT_SET_NAME = "India Delivery"
 const SERVICE_ZONE_NAME = "India"
-const SALES_CHANNEL_NAME = "Sitware Storefront"
+const SALES_CHANNEL_NAME = "SITWARE"
 const PUBLISHABLE_KEY_TITLE = "Sitware storefront"
 const MANUAL_FULFILLMENT_PROVIDER = "manual_manual"
 const RAZORPAY_PROVIDER = "pp_razorpay_razorpay"
@@ -100,7 +101,17 @@ export default async function setupCheckout({ container }: ExecArgs) {
   const { data: stores } = await query.graph({ entity: "store", fields: ["id", "default_sales_channel_id"] })
   const store = stores[0]
   const { data: channels } = await query.graph({ entity: "sales_channel", fields: ["id", "name"] })
-  let channelId = channels.find((channel) => channel.id === store.default_sales_channel_id)?.id ?? channels[0]?.id
+  // SITWARE uses the channel named SITWARE; on an existing database the store's default channel
+  // is renamed to SITWARE once, so other brands' channels (SITLINE) are never picked up here.
+  let channelId =
+    channels.find((channel) => channel.name === SALES_CHANNEL_NAME)?.id ??
+    channels.find((channel) => channel.id === store.default_sales_channel_id && channel.name !== "SITLINE")?.id
+  if (channelId && channels.find((channel) => channel.id === channelId)?.name !== SALES_CHANNEL_NAME) {
+    await updateSalesChannelsWorkflow(container).run({
+      input: { selector: { id: channelId }, update: { name: SALES_CHANNEL_NAME } },
+    })
+    logger.info(`Renamed the store's default sales channel to "${SALES_CHANNEL_NAME}".`)
+  }
   if (!channelId) {
     const { result } = await createSalesChannelsWorkflow(container).run({
       input: { salesChannelsData: [{ name: SALES_CHANNEL_NAME }] },
@@ -124,10 +135,11 @@ export default async function setupCheckout({ container }: ExecArgs) {
 
   const { data: keys } = await query.graph({
     entity: "api_key",
-    fields: ["id", "revoked_at", "sales_channels.id"],
+    fields: ["id", "title", "revoked_at", "sales_channels.id"],
     filters: { type: "publishable" },
   })
-  const activeKeys = keys.filter((key) => !key.revoked_at)
+  // Only SITWARE's own keys: never link another brand's key (e.g. "SITLINE storefront") here.
+  const activeKeys = keys.filter((key) => !key.revoked_at && key.title?.toLowerCase().startsWith("sitware"))
   if (!activeKeys.some((key) => key.sales_channels?.some((channel) => channel?.id === channelId))) {
     let keyId = activeKeys[0]?.id
     if (!keyId) {

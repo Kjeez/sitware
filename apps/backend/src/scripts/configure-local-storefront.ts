@@ -12,14 +12,16 @@ import {
 export default async function configureLocalStorefront({ container }: ExecArgs) {
   const query = container.resolve(ContainerRegistrationKeys.QUERY)
   const logger = container.resolve(ContainerRegistrationKeys.LOGGER)
+  // Bind the SITWARE storefront to the SITWARE channel only (run setup-checkout first to name it).
   const { data: channels } = await query.graph({
     entity: "sales_channel",
     fields: ["id", "name"],
+    filters: { name: "SITWARE" },
   })
   let channelId = channels[0]?.id
   if (!channelId) {
     const { result } = await createSalesChannelsWorkflow(container).run({
-      input: { salesChannelsData: [{ name: "Sitware local storefront" }] },
+      input: { salesChannelsData: [{ name: "SITWARE" }] },
     })
     channelId = result[0].id
   }

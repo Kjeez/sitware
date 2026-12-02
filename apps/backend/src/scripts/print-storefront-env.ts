@@ -30,12 +30,22 @@ export default async function printStorefrontEnv({ container }: ExecArgs) {
     fields: ["title", "token", "revoked_at", "sales_channels.id"],
     filters: { type: "publishable" },
   })
+  // SALES_CHANNEL=SITLINE prints the SITLINE storefront's key; the default is the store's (SITWARE) channel.
+  let channelId = store?.default_sales_channel_id
+  if (process.env.SALES_CHANNEL) {
+    const { data: named } = await query.graph({
+      entity: "sales_channel",
+      fields: ["id"],
+      filters: { name: process.env.SALES_CHANNEL },
+    })
+    channelId = named[0]?.id
+  }
   const usable = keys.filter(
-    (key) =>
-      !key.revoked_at && key.sales_channels?.some((channel) => channel?.id === store?.default_sales_channel_id)
+    (key) => !key.revoked_at && key.sales_channels?.some((channel) => channel?.id === channelId)
   )
-  // Prefer the key created for Sitware over Medusa's default one when both exist.
-  const publishable = usable.find((key) => key.title.startsWith("Sitware")) ?? usable[0]
+  // Prefer the brand's own key over Medusa's default one when both exist.
+  const brand = (process.env.SALES_CHANNEL ?? "Sitware").toLowerCase()
+  const publishable = usable.find((key) => key.title.toLowerCase().startsWith(brand)) ?? usable[0]
   const countries = regions[0]?.countries?.map((country) => country?.iso_2) ?? []
   const defaultCountry = countries.includes("in") ? "in" : countries[0]
 

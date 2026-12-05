@@ -1,9 +1,12 @@
 /* eslint-disable @next/next/no-img-element -- showroom photography with fixed art direction */
 import { Metadata } from "next"
 
+import { listCategories } from "@lib/data/categories"
+import { listAllProducts } from "@lib/sitline-catalogue"
 import { SITE_URL } from "@lib/site"
 import { SITLINE, whatsappLink } from "@lib/sitline"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
+import SitlineProductCard from "@modules/sitline/product-card"
 import JsonLd from "@modules/sitware/json-ld"
 
 export const metadata: Metadata = {
@@ -15,10 +18,10 @@ export const metadata: Metadata = {
 const TICKER = ["Office Chairs", "Executive Tables", "Sofas", "Café Furniture", "Salon Chairs", "Chandeliers", "Wall Lights", "Mirrors", "Decor", "Artificial Plants"]
 
 const SPACES = [
-  { key: "offices", title: "Offices", text: "Executive desks, office chairs, storage", img: "/images/sitline/offices.webp", alt: "Executive office cabin" },
-  { key: "cafes", title: "Cafés", text: "Café tables, chairs, lounge seating", img: "/images/sitline/cafes.webp", alt: "Café table and chairs" },
-  { key: "salons", title: "Salons", text: "Salon chairs in any fabric and colour", img: "/images/sitline/salons.webp", alt: "Salon chairs in the showroom" },
-  { key: "homes", title: "Homes", text: "Sofas, centre tables, mirrors, decor", img: "/images/sitline/homes.webp", alt: "Sofas and centre tables" },
+  { key: "offices", category: "office-chairs", title: "Offices", text: "Executive desks, office chairs, storage", img: "/images/sitline/offices.webp", alt: "Executive office cabin" },
+  { key: "cafes", category: "cafe-lounge-seating", title: "Cafés", text: "Café tables, chairs, lounge seating", img: "/images/sitline/cafes.webp", alt: "Café table and chairs" },
+  { key: "salons", category: "salon-furniture", title: "Salons", text: "Salon chairs in any fabric and colour", img: "/images/sitline/salons.webp", alt: "Salon chairs in the showroom" },
+  { key: "homes", category: "decor-sculptures", title: "Homes", text: "Sofas, centre tables, mirrors, decor", img: "/images/sitline/homes.webp", alt: "Sofas and centre tables" },
 ]
 
 const CATEGORIES = ["Office Chairs", "Executive Tables", "Sofas", "Centre Tables", "Café Furniture", "Salon Chairs", "Bar Stools", "Storage & Wardrobes", "Wall Lights", "Mirrors", "Artificial Plants"]
@@ -38,7 +41,37 @@ function Arrow({ big = false }: { big?: boolean }) {
   )
 }
 
-export default function Home() {
+/** One product per category first, so the featured row shows the range rather than one aisle. */
+function pickFeatured<T extends { categories?: { id: string }[] | null }>(products: T[], count: number): T[] {
+  const byCategory = new Map<string, T[]>()
+  for (const product of products) {
+    const key = product.categories?.[0]?.id ?? "none"
+    byCategory.set(key, [...(byCategory.get(key) ?? []), product])
+  }
+  const picked: T[] = []
+  for (let round = 0; picked.length < count; round++) {
+    const before = picked.length
+    for (const list of Array.from(byCategory.values())) {
+      if (list[round] && picked.length < count) picked.push(list[round])
+    }
+    if (picked.length === before) break
+  }
+  return picked
+}
+
+export default async function Home(props: { params: Promise<{ countryCode: string }> }) {
+  const { countryCode } = await props.params
+  const [categories, products] = await Promise.all([
+    listCategories().then((list) => list.filter((c) => !c.parent_category_id)).catch(() => []),
+    listAllProducts(countryCode).catch(() => []),
+  ])
+  const featured = pickFeatured(
+    products.filter((p) => p.thumbnail),
+    8
+  )
+  const categoryHref = (handle: string) =>
+    categories.some((c) => c.handle === handle) ? `/store?category=${handle}` : "/store"
+
   return (
     <div className="sb-home">
       <JsonLd
@@ -119,7 +152,7 @@ export default function Home() {
         </div>
         <div className="sb-spaces">
           {SPACES.map((space, i) => (
-            <LocalizedClientLink href="/store" className="sb-card sb-space" key={space.key} data-reveal="" data-delay={i * 80}>
+            <LocalizedClientLink href={categoryHref(space.category)} className="sb-card sb-space" key={space.key} data-reveal="" data-delay={i * 80}>
               <img src={space.img} alt={space.alt} loading="lazy" />
               <div className="sb-card-copy">
                 <span className="sb-num">0{i + 1}</span>
@@ -130,6 +163,30 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      {/* FEATURED PIECES */}
+      {featured.length ? (
+        <section id="featured" className="sb-section" aria-labelledby="featured-title">
+          <div className="sb-head">
+            <div>
+              <span className="sb-kicker">From the showroom</span>
+              <h2 id="featured-title" className="sb-h2">
+                Fresh
+                <br />
+                picks.
+              </h2>
+            </div>
+            <LocalizedClientLink href="/store" className="sb-view-all">
+              View all {products.length} products →
+            </LocalizedClientLink>
+          </div>
+          <div className="sl-grid">
+            {featured.map((product) => (
+              <SitlineProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       {/* LIGHTING */}
       <section id="lighting" className="sb-lighting" aria-labelledby="lighting-title">
@@ -156,21 +213,21 @@ export default function Home() {
           What we sell.
         </h2>
         <div className="sb-bento">
-          <LocalizedClientLink href="/store" className="sb-card sb-tile sb-tile-tall">
+          <LocalizedClientLink href={categoryHref("office-chairs")} className="sb-card sb-tile sb-tile-tall">
             <img src="/images/sitline/chairs.webp" alt="Office and executive chairs" loading="lazy" />
             <div className="sb-tile-copy">
               <h3>Seating</h3>
               <Arrow big />
             </div>
           </LocalizedClientLink>
-          <LocalizedClientLink href="/store" className="sb-card sb-tile">
+          <LocalizedClientLink href={categoryHref("chandeliers-pendant-lights")} className="sb-card sb-tile">
             <img src="/images/sitline/lighting.webp" alt="Chandeliers and pendant lights" loading="lazy" />
             <div className="sb-tile-copy">
               <h3>Lighting</h3>
               <Arrow />
             </div>
           </LocalizedClientLink>
-          <LocalizedClientLink href="/store" className="sb-card sb-tile">
+          <LocalizedClientLink href={categoryHref("decor-sculptures")} className="sb-card sb-tile">
             <img src="/images/sitline/decor.webp" alt="Mirrors, wall art and decor" loading="lazy" />
             <div className="sb-tile-copy">
               <h3>Decor</h3>
@@ -184,11 +241,17 @@ export default function Home() {
               one tap away.
             </p>
             <div className="sb-chips">
-              {CATEGORIES.map((category) => (
-                <LocalizedClientLink href="/store" className="sb-chip" key={category}>
-                  {category}
-                </LocalizedClientLink>
-              ))}
+              {categories.length
+                ? categories.map((category) => (
+                    <LocalizedClientLink href={`/store?category=${category.handle}`} className="sb-chip" key={category.id}>
+                      {category.name}
+                    </LocalizedClientLink>
+                  ))
+                : CATEGORIES.map((category) => (
+                    <LocalizedClientLink href="/store" className="sb-chip" key={category}>
+                      {category}
+                    </LocalizedClientLink>
+                  ))}
             </div>
             <LocalizedClientLink href="/store" className="sb-view-all">
               View all products →

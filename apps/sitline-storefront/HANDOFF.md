@@ -25,6 +25,8 @@ created by `apps/backend/src/scripts/configure-sitline-storefront.ts`.
   business-details) and `styles/sitware.css` are shared chrome still in use.
 - Catalogue imported: 104 products, 193 compressed photos, 11 categories, no prices (see `PRODUCTS.md`). Shop paging, filter and product page verified in the browser.
 
+- Shop search + sort (`?q=&sort=`), home page with real categories and "Fresh picks", product photo zoom, WhatsApp message with product link. Verified in the browser on desktop and phone.
+
 ## Todo
 - Review product names/groupings in `PRODUCTS.md`; add real details (dimensions, finish, features) in Medusa Admin metadata. Before going live run `migrate-product-images.ts` so photos move off local storage.
 - Policy pages (`src/lib/policies.ts`) still hold placeholder text; real copy must come from the owner.

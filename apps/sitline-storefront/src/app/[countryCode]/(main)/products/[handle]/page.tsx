@@ -2,6 +2,7 @@ import { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { listProducts } from "@lib/data/products"
 import { getRegion } from "@lib/data/regions"
+import { SITE_URL } from "@lib/site"
 import SitlineProductDetail from "@modules/sitline/product-detail"
 import { PRODUCT_FIELDS } from "@modules/sitline/shop"
 
@@ -51,5 +52,9 @@ export default async function ProductPage(props: Props) {
     .then(({ response }) => response.products.filter((p) => p.id !== product.id).slice(0, 3))
     .catch(() => [])
 
-  return <SitlineProductDetail product={product} related={related} />
+  return <SitlineProductDetail
+      product={product}
+      related={related}
+      productUrl={`${SITE_URL}/${countryCode}/products/${handle}`}
+    />
 }

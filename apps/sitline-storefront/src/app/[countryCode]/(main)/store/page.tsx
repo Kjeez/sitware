@@ -11,15 +11,15 @@ export const metadata: Metadata = {
 
 export default async function StorePage(props: {
   params: Promise<{ countryCode: string }>
-  searchParams: Promise<{ category?: string }>
+  searchParams: Promise<{ category?: string; q?: string; sort?: string }>
 }) {
   const { countryCode } = await props.params
-  const { category } = await props.searchParams
+  const { category, q, sort } = await props.searchParams
   const region = await getRegion(countryCode)
 
   if (!region) {
     notFound()
   }
 
-  return <SitlineShop countryCode={countryCode} categoryHandle={category} />
+  return <SitlineShop countryCode={countryCode} categoryHandle={category} query={q} sort={sort} />
 }

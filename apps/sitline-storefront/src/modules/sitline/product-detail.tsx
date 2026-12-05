@@ -4,7 +4,7 @@
 import { SITLINE, whatsappLink } from "@lib/sitline"
 import { HttpTypes } from "@medusajs/types"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
-import { useState } from "react"
+import { useCallback, useEffect, useState } from "react"
 
 const TABS = [
   { key: "desc", label: "Description" },
@@ -30,13 +30,17 @@ function features(meta: Meta): string[] {
 export default function SitlineProductDetail({
   product,
   related,
+  productUrl,
 }: {
   product: HttpTypes.StoreProduct
   related: HttpTypes.StoreProduct[]
+  /** Public link to this page, sent along in the WhatsApp message so the team sees which piece it is. */
+  productUrl: string
 }) {
   const images = (product.images?.map((i) => i.url).filter(Boolean) as string[]) ?? []
   if (!images.length && product.thumbnail) images.push(product.thumbnail)
   const [img, setImg] = useState(0)
+  const [zoom, setZoom] = useState(false)
   const [qty, setQty] = useState(1)
   const [tab, setTab] = useState<(typeof TABS)[number]["key"]>("desc")
   const meta = product.metadata as Meta
@@ -44,7 +48,30 @@ export default function SitlineProductDetail({
   const list = features(meta)
   const title = product.title ?? "this product"
 
-  const message = `Hi SITLINE, I'd like the price for ${title}${qty > 1 ? ` (quantity ${qty})` : ""}.`
+  const message = [
+    `Hi SITLINE, I'd like the price for ${title}${qty > 1 ? ` (quantity ${qty})` : ""}.`,
+    category ? `Category: ${category.name}` : null,
+    `Link: ${productUrl}`,
+  ]
+    .filter(Boolean)
+    .join("\n")
+
+  const step = useCallback((dir: number) => setImg((i) => (i + dir + images.length) % images.length), [images.length])
+  useEffect(() => {
+    if (!zoom) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setZoom(false)
+      if (e.key === "ArrowRight") step(1)
+      if (e.key === "ArrowLeft") step(-1)
+    }
+    document.addEventListener("keydown", onKey)
+    const prev = document.body.style.overflow
+    document.body.style.overflow = "hidden"
+    return () => {
+      document.removeEventListener("keydown", onKey)
+      document.body.style.overflow = prev
+    }
+  }, [zoom, step])
   const confirm = (v: string | null) => v ?? "[to confirm]"
 
   return (
@@ -63,9 +90,16 @@ export default function SitlineProductDetail({
 
       <section className="sl-pd">
         <div className="sl-pd-gallery">
-          <div className="sl-pd-main">
+          <button
+            type="button"
+            className="sl-pd-main"
+            aria-label="Zoom photo"
+            disabled={!images[img]}
+            onClick={() => setZoom(true)}
+          >
             {images[img] ? <img src={images[img]} alt={`${title} — view ${img + 1}`} /> : null}
-          </div>
+            {images[img] ? <span className="sl-pd-zoom">Tap to zoom</span> : null}
+          </button>
           {images.length > 1 ? (
             <div className="sl-pd-thumbs" role="group" aria-label="Product photos">
               {images.slice(0, 6).map((src, i) => (
@@ -141,6 +175,44 @@ export default function SitlineProductDetail({
           </div>
         </div>
       </section>
+
+      {zoom && images[img] ? (
+        <div className="sl-lightbox" role="dialog" aria-modal="true" aria-label={`${title} photos`} onClick={() => setZoom(false)}>
+          <button type="button" className="sl-lb-close" aria-label="Close" onClick={() => setZoom(false)}>
+            ×
+          </button>
+          {images.length > 1 ? (
+            <button
+              type="button"
+              className="sl-lb-nav sl-lb-prev"
+              aria-label="Previous photo"
+              onClick={(e) => {
+                e.stopPropagation()
+                step(-1)
+              }}
+            >
+              ‹
+            </button>
+          ) : null}
+          <img src={images[img]} alt={`${title} — view ${img + 1} of ${images.length}`} onClick={(e) => e.stopPropagation()} />
+          {images.length > 1 ? (
+            <button
+              type="button"
+              className="sl-lb-nav sl-lb-next"
+              aria-label="Next photo"
+              onClick={(e) => {
+                e.stopPropagation()
+                step(1)
+              }}
+            >
+              ›
+            </button>
+          ) : null}
+          <span className="sl-lb-count">
+            {img + 1} / {images.length}
+          </span>
+        </div>
+      ) : null}
 
       <section className="sl-tabs-sec">
         <div className="sl-tabs" role="tablist" aria-label="Product details">

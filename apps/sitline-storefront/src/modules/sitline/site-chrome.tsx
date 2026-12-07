@@ -63,8 +63,9 @@ export default function SiteChrome({
   useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY
+      // Always visible near the top of the page; hides only while scrolling down further than that.
       setHidden((wasHidden) =>
-        y > 400 && y > lastY.current + 2 ? true : y < lastY.current - 2 ? false : wasHidden
+        y < 120 ? false : y > 400 && y > lastY.current + 2 ? true : y < lastY.current - 2 ? false : wasHidden
       )
       lastY.current = y
     }
@@ -73,7 +74,11 @@ export default function SiteChrome({
     return () => window.removeEventListener("scroll", onScroll)
   }, [])
 
-  useEffect(() => setMenuOpen(false), [pathname])
+  // A new page always starts with the header showing (the chrome stays mounted between pages).
+  useEffect(() => {
+    setMenuOpen(false)
+    setHidden(false)
+  }, [pathname])
 
   const headerClass = ["sw-nav", "is-sticky", "is-solid", hidden && !menuOpen ? "is-hidden" : ""].join(" ")
 

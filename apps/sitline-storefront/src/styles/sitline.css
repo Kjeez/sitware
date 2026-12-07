@@ -9,6 +9,12 @@
   --sb-bg:#0b0b0b;--sb-panel:#161616;--sb-orange:#ff7a1a;--sb-wa:#25d366;
 }
 .sitline-site::after{display:none}
+/* The shared wrapper is cream (SITWARE's paper colour). The sticky header keeps its slot in the page flow,
+   so whenever the header slides away that slot shows the wrapper behind it: a cream band under the orange
+   top bar. SITLINE is dark, so the wrapper is dark; the policy pages are the one light page and paint
+   their own cream. */
+.sitline-site{background:var(--sb-bg)}
+.sitline-site .sl-legal-wrap{background:var(--paper);min-height:60vh}
 .sitline-site .sw-h2,.sitline-site .sw-footer h2{font-weight:700;letter-spacing:-.02em}
 
 /* ---- Top bar ---- */
@@ -206,6 +212,8 @@
 .sl-empty{padding:72px 24px;text-align:center;border-radius:20px;background:var(--sb-panel)}
 .sl-empty h2{font-weight:900;font-size:clamp(28px,3.4vw,44px);text-transform:uppercase}
 .sl-empty p{margin:14px auto 28px;max-width:460px;line-height:1.6;color:rgba(255,255,255,.72)}
+.sl-notfound{margin:72px var(--gutter);min-height:40vh;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.sl-notfound h1{margin:0;font-weight:900;font-size:clamp(28px,3.4vw,44px);text-transform:uppercase}
 .sl-strip{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px;margin:0 var(--gutter) 80px;padding:clamp(32px,4vw,56px);border-radius:24px;background:var(--sb-orange);color:#0b0b0b}
 .sl-strip h2{font-weight:900;font-size:clamp(28px,3.4vw,48px);line-height:1;letter-spacing:-.02em;text-transform:uppercase}
 .sl-strip p{margin:10px 0 0;max-width:560px;font-size:17px;font-weight:500}

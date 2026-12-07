@@ -67,14 +67,21 @@ export default async function configureSitlineStorefront({ container }: ExecArgs
     logger.info("Linked the SITLINE channel to the warehouse for shipping.")
   }
 
+  // Local development: write the key to the storefront's .env.local. On a server (Docker) that file
+  // does not exist, so the key is printed instead and goes into the hosting provider's settings.
   const envPath = path.resolve(process.cwd(), "../sitline-storefront/.env.local")
-  const existing = await readFile(envPath, "utf8").catch(() => "")
   const variable = "NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY"
-  const line = `${variable}=${key.token}`
-  const pattern = new RegExp(`^${variable}=.*$`, "m")
-  const updated = pattern.test(existing)
-    ? existing.replace(pattern, () => line)
-    : `${existing.trimEnd()}\n${line}\n`.trimStart()
-  await writeFile(envPath, updated)
-  logger.info(`SITLINE sales channel (${channelId}) and publishable key ready; key written to ${envPath}.`)
+  try {
+    const existing = await readFile(envPath, "utf8").catch(() => "")
+    const line = `${variable}=${key.token}`
+    const pattern = new RegExp(`^${variable}=.*$`, "m")
+    const updated = pattern.test(existing)
+      ? existing.replace(pattern, () => line)
+      : `${existing.trimEnd()}\n${line}\n`.trimStart()
+    await writeFile(envPath, updated)
+    logger.info(`Publishable key written to ${envPath}.`)
+  } catch {
+    logger.info("No local storefront folder here: get the key with SALES_CHANNEL=SITLINE and print-storefront-env.")
+  }
+  logger.info(`SITLINE sales channel (${channelId}) and publishable key ready.`)
 }

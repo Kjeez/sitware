@@ -17,6 +17,15 @@ const nextConfig = {
   eslint: {
     ignoreDuringBuilds: true,
   },
+  async headers() {
+    return [
+      {
+        // Catalogue photos only change when the file name changes, so browsers and Vercel's CDN may keep them.
+        source: "/catalogue/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }],
+      },
+    ]
+  },
   images: {
     unoptimized: true,
     remotePatterns: [

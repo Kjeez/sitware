@@ -5,7 +5,9 @@ import { ContainerRegistrationKeys, MedusaError, Modules } from "@medusajs/frame
 import { createProductCategoriesWorkflow, createProductsWorkflow } from "@medusajs/medusa/core-flows"
 
 const CHANNEL_NAME = "SITLINE"
-const DATA_DIR = path.resolve(process.cwd(), "data/sitline-products")
+// The catalogue lives with the storefront (apps/sitline-storefront/public/catalogue). The Docker image
+// copies it to /app/data/sitline-products and sets SITLINE_DATA_DIR.
+const DATA_DIR = path.resolve(process.cwd(), process.env.SITLINE_DATA_DIR ?? "../sitline-storefront/public/catalogue")
 
 const CATEGORY_NAMES: Record<string, string> = {
   "chandeliers-pendant-lights": "Chandeliers & Pendant Lights",
@@ -24,7 +26,7 @@ const CATEGORY_NAMES: Record<string, string> = {
 type CatalogProduct = { handle: string; title: string; category: string; images: string[] }
 
 /**
- * Creates the SITLINE catalogue from data/sitline-products/catalog.json (titles, categories and
+ * Creates the SITLINE catalogue from the storefront's public/catalogue/catalog.json (titles, categories and
  * compressed WebP photos). Products have NO prices or stock: every item is "Price on
  * request" on the storefront. Photos are uploaded through Medusa's file module, so they land in
  * S3 when configured and in local static storage otherwise. Safe to re-run: existing handles and

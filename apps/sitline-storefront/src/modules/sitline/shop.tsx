@@ -1,5 +1,4 @@
-import { listCategories } from "@lib/data/categories"
-import { listAllProducts } from "@lib/sitline-catalogue"
+import { listAllProducts, listShopCategories } from "@lib/sitline-catalogue"
 import { whatsappLink } from "@lib/sitline"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import SitlineProductCard from "@modules/sitline/product-card"
@@ -29,7 +28,7 @@ export default async function SitlineShop({
   query?: string
   sort?: string
 }) {
-  const categories = (await listCategories().catch(() => [])).filter((c) => !c.parent_category_id)
+  const categories = await listShopCategories().catch(() => [])
   const active = categories.find((c) => c.handle === categoryHandle)
   const sort: SortKey = isSort(sortParam) ? sortParam : "featured"
   const q = query?.trim().slice(0, 80) ?? ""

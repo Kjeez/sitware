@@ -228,6 +228,87 @@ Edit `~/sitware/deploy/.env`, then apply with `docker compose up -d` (and re-run
   `https://store.<your-domain>/auth/google/callback`, set `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET`
   here and `NEXT_PUBLIC_GOOGLE_LOGIN_ENABLED=true` on Vercel (then redeploy).
 
+## Part 12 — SITLINE catalogue site on Vercel only (no backend, no cost)
+
+SITLINE is a catalogue for now (every product is "Price on request", enquiries go to WhatsApp), so
+it needs no Medusa backend, database or server. By default it reads the 104 products and their
+photos from `apps/sitline-storefront/public/catalogue` (`catalog.json` plus WebP photos) and ships
+with the site. Cart, account, checkout and order tracking are switched off and return a 404.
+
+1. **Vercel:** Add New → Project → import `Kjeez/sitware`. **Root Directory:**
+   `apps/sitline-storefront` (leave "Include files outside the root directory" on). Framework
+   Next.js. **Node.js version:** 22.x (Settings → General).
+2. **Environment variables** (Production and Preview) — only these two:
+
+   | Name | Value |
+   |---|---|
+   | `NEXT_PUBLIC_BASE_URL` | the site's address, e.g. `https://sitline.vercel.app` (no trailing slash) |
+   | `NEXT_PUBLIC_STAGING` | `true` (keeps search engines out until you are happy) |
+
+   Do **not** set `CATALOGUE_SOURCE` or any `NEXT_PUBLIC_MEDUSA_*` variable.
+3. Deploy, then open the `*.vercel.app` address on a phone: home page, `/in/store` (104 products,
+   search, sort), a product page with photo zoom, "Get price on WhatsApp", `/in/contact`, `/in/card`.
+4. **Real domain (when ready):** Vercel → Settings → Domains → add `sitline.in` (and `www`), and
+   change the DNS records to the ones Vercel shows. This replaces whatever `sitline.in` serves now
+   (for example the coming-soon page), so do it only when you want the new site live. Then set
+   `NEXT_PUBLIC_BASE_URL=https://sitline.in`, delete `NEXT_PUBLIC_STAGING`, and redeploy.
+
+**Updating products:** edit `public/catalogue/catalog.json` (and add photos under
+`public/catalogue/<handle>/`), then push to `main`; Vercel redeploys on its own. Each product needs
+`handle`, `title`, `category` and `images`. Optional fields shown on the product page:
+`subtitle`, `description`, `dimensions`, `finish`, `material`, `customisation`, `features`
+(a list). Anything left out shows "[to confirm]".
+
+## Part 13 — Later: SITLINE with the Medusa backend (same backend, second Vercel project)
+
+Only needed when SITLINE sells online. Set `CATALOGUE_SOURCE=medusa` plus the `NEXT_PUBLIC_MEDUSA_*`
+variables on the Vercel project to switch the shop to the backend.
+
+
+SITLINE (`apps/sitline-storefront`) uses the **same VM, database and buckets**; it only has its own
+sales channel, publishable key, domain and Vercel project. Do Parts 1–8 first (the backend must be
+running), then:
+
+1. **Domain.** Pick the SITLINE address (for example `store.<sitline-domain>` while testing). It
+   needs no DNS record on the VM; the record is added in step 5.
+2. **Allow it on the backend.** On the VM edit `deploy/.env`: append the SITLINE origin
+   (`https://store.<sitline-domain>`, comma-separated, no trailing slash) to `STORE_CORS` and
+   `AUTH_CORS`. Then pull the new code and rebuild (the image now carries the SITLINE catalogue):
+
+   ```bash
+   cd ~/sitware && git pull && cd deploy && docker compose up -d --build medusa
+   ```
+
+3. **Create the channel and the 104 products** from the catalogue folder (about 10 minutes; the 193 photos upload straight to
+   the `sitware-media` bucket, so no image migration is needed):
+
+   ```bash
+   run() { docker compose exec "$@"; }
+   run medusa npx medusa exec ./src/scripts/configure-sitline-storefront.js
+   run medusa npx medusa exec ./src/scripts/create-sitline-products.js
+   ```
+
+   Both scripts can be re-run safely; products that exist are skipped.
+4. **Print SITLINE's Vercel values:**
+
+   ```bash
+   run -e SALES_CHANNEL=SITLINE -e MEDUSA_BACKEND_URL=https://api.<your-domain> \
+     -e STOREFRONT_URL=https://store.<sitline-domain> \
+     medusa npx medusa exec ./src/scripts/print-storefront-env.js
+   ```
+
+5. **Vercel.** Add New → Project → import `Kjeez/sitware` again, with **Root Directory**
+   `apps/sitline-storefront`, framework Next.js, Node 22.x. Environment variables (Production and
+   Preview): the 4 printed lines, plus `NEXT_PUBLIC_STAGING=true`. Deploy, then Settings → Domains →
+   add `store.<sitline-domain>` and add the DNS record Vercel shows.
+6. **Check on a phone:** home page, `/store` (104 products, search and sort), a product page with
+   photo zoom, and the "Get price on WhatsApp" button.
+
+Before pointing SITLINE's main domain at it: replace the placeholder policy text
+(`apps/sitline-storefront/src/lib/policies.ts`) and business details, add real product sizes and
+finishes in the admin, then remove `NEXT_PUBLIC_STAGING` and set `NEXT_PUBLIC_BASE_URL` to the main
+domain (as in "Go-live" below, for the SITLINE project).
+
 ## Before go-live (owner checklist)
 
 - [ ] Business details in `apps/storefront/src/lib/site.ts` (legal name, address, GSTIN, customer

@@ -2,6 +2,7 @@ import { Metadata } from "next"
 import { notFound } from "next/navigation"
 
 import { getRegion } from "@lib/data/regions"
+import { USE_MEDUSA } from "@lib/catalogue-source"
 import SitlineShop from "@modules/sitline/shop"
 
 export const metadata: Metadata = {
@@ -15,7 +16,7 @@ export default async function StorePage(props: {
 }) {
   const { countryCode } = await props.params
   const { category, q, sort } = await props.searchParams
-  const region = await getRegion(countryCode)
+  const region = USE_MEDUSA ? await getRegion(countryCode) : true
 
   if (!region) {
     notFound()

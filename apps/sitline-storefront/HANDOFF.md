@@ -30,4 +30,5 @@ created by `apps/backend/src/scripts/configure-sitline-storefront.ts`.
 ## Todo
 - Review product names/groupings in `PRODUCTS.md`; add real details (dimensions, finish, features) in Medusa Admin metadata. Before going live run `migrate-product-images.ts` so photos move off local storage.
 - Policy pages (`src/lib/policies.ts`) still hold placeholder text; real copy must come from the owner.
-- Later: deploy, payment gateway, showroom hours, product dimensions.
+- Deploy: SITLINE runs without Medusa by default (catalogue mode): products and photos come from `public/catalogue/` (`catalog.json` + WebP photos), cart/account/checkout/track return 404. Vercel-only steps are in the root `DEPLOY.md`, Part 12. `CATALOGUE_SOURCE=medusa` switches back to the backend (Part 13). Edit `catalog.json` to add details; the backend import script reads the same folder.
+- Later: payment gateway, showroom hours, product dimensions.

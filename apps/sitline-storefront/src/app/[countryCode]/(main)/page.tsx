@@ -1,8 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- showroom photography with fixed art direction */
 import { Metadata } from "next"
 
-import { listCategories } from "@lib/data/categories"
-import { listAllProducts } from "@lib/sitline-catalogue"
+import { listAllProducts, listShopCategories } from "@lib/sitline-catalogue"
 import { SITE_URL } from "@lib/site"
 import { SITLINE, whatsappLink } from "@lib/sitline"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
@@ -62,7 +61,7 @@ function pickFeatured<T extends { categories?: { id: string }[] | null }>(produc
 export default async function Home(props: { params: Promise<{ countryCode: string }> }) {
   const { countryCode } = await props.params
   const [categories, products] = await Promise.all([
-    listCategories().then((list) => list.filter((c) => !c.parent_category_id)).catch(() => []),
+    listShopCategories().catch(() => []),
     listAllProducts(countryCode).catch(() => []),
   ])
   const featured = pickFeatured(

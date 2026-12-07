@@ -1,7 +1,8 @@
 import { Metadata } from "next"
 import { notFound } from "next/navigation"
-import { listProducts } from "@lib/data/products"
 import { getRegion } from "@lib/data/regions"
+import { USE_MEDUSA } from "@lib/catalogue-source"
+import { getProductByHandle, listRelatedProducts } from "@lib/sitline-catalogue"
 import { SITE_URL } from "@lib/site"
 import SitlineProductDetail from "@modules/sitline/product-detail"
 import { PRODUCT_FIELDS } from "@modules/sitline/shop"
@@ -11,12 +12,8 @@ type Props = {
 }
 
 async function getProduct(countryCode: string, handle: string) {
-  const region = await getRegion(countryCode)
-  if (!region) notFound()
-  const product = await listProducts({
-    countryCode,
-    queryParams: { handle, fields: PRODUCT_FIELDS },
-  }).then(({ response }) => response.products[0])
+  if (USE_MEDUSA && !(await getRegion(countryCode))) notFound()
+  const product = await getProductByHandle(countryCode, handle, PRODUCT_FIELDS)
   if (!product) notFound()
   return product
 }
@@ -40,17 +37,7 @@ export default async function ProductPage(props: Props) {
   const { countryCode, handle } = await props.params
   const product = await getProduct(countryCode, handle)
 
-  const categoryId = product.categories?.[0]?.id
-  const related = await listProducts({
-    countryCode,
-    queryParams: {
-      limit: 4,
-      fields: PRODUCT_FIELDS,
-      ...(categoryId ? { category_id: [categoryId] } : {}),
-    },
-  })
-    .then(({ response }) => response.products.filter((p) => p.id !== product.id).slice(0, 3))
-    .catch(() => [])
+  const related = await listRelatedProducts(countryCode, product, PRODUCT_FIELDS)
 
   return <SitlineProductDetail
       product={product}

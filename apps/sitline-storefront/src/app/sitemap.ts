@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next"
 
-import { listProducts } from "@lib/data/products"
+import { listAllProducts } from "@lib/sitline-catalogue"
 import { DEFAULT_COUNTRY, IS_STAGING, SITE_URL } from "@lib/site"
 
 // Regenerated hourly so newly published products appear without a redeploy.
@@ -12,19 +12,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     return []
   }
   const base = `${SITE_URL}/${DEFAULT_COUNTRY}`
-  const products = await listProducts({
-    countryCode: DEFAULT_COUNTRY,
-    queryParams: { limit: 100, fields: "handle,updated_at" },
-  })
-    .then(({ response }) => response.products)
-    .catch(() => [])
+  const products = await listAllProducts(DEFAULT_COUNTRY, { fields: "handle,updated_at" }).catch(() => [])
 
   const pages: { path: string; priority: number; changeFrequency: "weekly" | "monthly" | "yearly" }[] = [
     { path: "", priority: 1, changeFrequency: "weekly" },
     { path: "/store", priority: 0.8, changeFrequency: "weekly" },
     { path: "/bulk", priority: 0.6, changeFrequency: "monthly" },
     { path: "/contact", priority: 0.5, changeFrequency: "monthly" },
-    { path: "/track", priority: 0.4, changeFrequency: "yearly" },
     { path: "/shipping", priority: 0.3, changeFrequency: "yearly" },
     { path: "/returns", priority: 0.3, changeFrequency: "yearly" },
     { path: "/privacy", priority: 0.2, changeFrequency: "yearly" },

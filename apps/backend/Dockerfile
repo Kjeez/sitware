@@ -11,10 +11,11 @@ WORKDIR /repo
 RUN corepack enable
 
 # Manifests first so dependency installation is cached between code changes. The storefront
-# manifest is copied only so the workspace matches the lockfile; its dependencies are skipped.
+# manifests are copied only so the workspace matches the lockfile; their dependencies are skipped.
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc ./
 COPY apps/backend/package.json apps/backend/
 COPY apps/storefront/package.json apps/storefront/
+COPY apps/sitline-storefront/package.json apps/sitline-storefront/
 RUN pnpm install --frozen-lockfile --filter sitware-commerce --filter "@sitware/backend..."
 
 COPY eslint.config.ts ./
@@ -32,6 +33,9 @@ ENV NODE_ENV=production
 WORKDIR /app
 
 COPY --from=build /repo/apps/backend/.medusa/server ./
+# Catalogue data (JSON + photos) read by the SITLINE import script (src/scripts/create-sitline-products).
+COPY apps/sitline-storefront/public/catalogue ./data/sitline-products
+ENV SITLINE_DATA_DIR=/app/data/sitline-products
 RUN npm install --omit=dev --no-audit --no-fund && npm cache clean --force
 
 COPY deploy/entrypoint.sh /usr/local/bin/entrypoint.sh

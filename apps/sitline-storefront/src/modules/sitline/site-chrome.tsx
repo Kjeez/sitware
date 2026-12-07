@@ -48,9 +48,12 @@ function WhatsAppIcon({ size = 22 }: { size?: number }) {
 export default function SiteChrome({
   children,
   bagCount,
+  shopping,
 }: {
   children: React.ReactNode
   bagCount: number
+  /** False while SITLINE is a catalogue (no cart, accounts or order tracking). */
+  shopping: boolean
 }) {
   const pathname = usePathname()
   const [hidden, setHidden] = useState(false)
@@ -109,17 +112,21 @@ export default function SiteChrome({
           <a href={whatsappLink("Hi SITLINE, I'd like to know more.")} className="sl-nav-whatsapp" target="_blank" rel="noopener noreferrer">
             <WhatsAppIcon size={18} /> <span>WhatsApp</span>
           </a>
-          <LocalizedClientLink href="/account" className="sw-nav-account">
-            Account
-          </LocalizedClientLink>
-          <LocalizedClientLink
-            href="/cart"
-            className="sw-bag"
-            aria-label={`Cart, ${bagCount} ${bagCount === 1 ? "item" : "items"}`}
-            data-testid="nav-cart-link"
-          >
-            Cart <span data-filled={bagCount > 0}>{bagCount}</span>
-          </LocalizedClientLink>
+          {shopping ? (
+            <>
+              <LocalizedClientLink href="/account" className="sw-nav-account">
+                Account
+              </LocalizedClientLink>
+              <LocalizedClientLink
+                href="/cart"
+                className="sw-bag"
+                aria-label={`Cart, ${bagCount} ${bagCount === 1 ? "item" : "items"}`}
+                data-testid="nav-cart-link"
+              >
+                Cart <span data-filled={bagCount > 0}>{bagCount}</span>
+              </LocalizedClientLink>
+            </>
+          ) : null}
         </div>
         <nav id="sw-mobile-menu" className="sw-mobile-menu" aria-label="Mobile navigation" hidden={!menuOpen}>
           {NAVIGATION.map((item) => (
@@ -127,9 +134,11 @@ export default function SiteChrome({
               {item.label}
             </LocalizedClientLink>
           ))}
-          <LocalizedClientLink href="/account" onClick={() => setMenuOpen(false)}>
-            Account
-          </LocalizedClientLink>
+          {shopping ? (
+            <LocalizedClientLink href="/account" onClick={() => setMenuOpen(false)}>
+              Account
+            </LocalizedClientLink>
+          ) : null}
         </nav>
       </header>
 
@@ -151,11 +160,13 @@ export default function SiteChrome({
               {FOOTER_COLUMNS.map((column) => (
                 <div key={column.title}>
                   <h3>{column.title}</h3>
-                  {column.links.map((link) => (
-                    <LocalizedClientLink href={link.href} key={link.label}>
-                      {link.label}
-                    </LocalizedClientLink>
-                  ))}
+                  {column.links
+                    .filter((link) => shopping || !["/track", "/account"].includes(link.href))
+                    .map((link) => (
+                      <LocalizedClientLink href={link.href} key={link.label}>
+                        {link.label}
+                      </LocalizedClientLink>
+                    ))}
                 </div>
               ))}
               <div>

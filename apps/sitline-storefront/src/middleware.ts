@@ -1,9 +1,24 @@
 import { HttpTypes } from "@medusajs/types"
+import { USE_MEDUSA } from "@lib/catalogue-source"
 import { NextRequest, NextResponse } from "next/server"
 
 const BACKEND_URL = process.env.NEXT_PUBLIC_MEDUSA_BACKEND_URL
 const PUBLISHABLE_API_KEY = process.env.NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY
 const DEFAULT_REGION = process.env.NEXT_PUBLIC_DEFAULT_REGION || "in"
+
+const SHOPPING_PAGES = new Set([
+  "account",
+  "cart",
+  "checkout",
+  "order",
+  "track",
+  "auth",
+  "forgot-password",
+  "reset-password",
+  "verify-account",
+  "categories",
+  "collections",
+])
 
 const regionMapCache = {
   regionMap: new Map<string, HttpTypes.StoreRegion>(),
@@ -110,6 +125,8 @@ export async function middleware(request: NextRequest) {
 
   let regionMap: Map<string, HttpTypes.StoreRegion | number>
   try {
+    // Catalogue mode has no backend, so there are no regions to fetch.
+    if (!USE_MEDUSA) throw new Error("catalogue mode")
     regionMap = await getRegionMap(cacheId)
   } catch {
     // The editorial homepage remains available while a local Medusa backend is being configured.
@@ -121,6 +138,11 @@ export async function middleware(request: NextRequest) {
   const country = countryCode || DEFAULT_REGION
   const firstPathSegment = request.nextUrl.pathname.split("/")[1]?.toLowerCase()
   const urlHasCountry = firstPathSegment === country.toLowerCase()
+
+  // Catalogue mode: these pages need the backend, so they are not served.
+  if (urlHasCountry && !USE_MEDUSA && SHOPPING_PAGES.has(request.nextUrl.pathname.split("/")[2] ?? "")) {
+    return NextResponse.rewrite(new URL(`/${country}/404`, request.url))
+  }
 
   if (urlHasCountry) {
     if (!cacheIdCookie) {

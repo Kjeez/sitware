@@ -1,6 +1,7 @@
 import { IS_STAGING, NOINDEX } from "@lib/site"
 import { getBaseURL } from "@lib/util/env"
 import { Metadata } from "next"
+import Script from "next/script"
 import { Geist, Geist_Mono, Newsreader, Poppins } from "next/font/google"
 import "styles/globals.css"
 
@@ -27,6 +28,10 @@ const poppins = Poppins({
   display: "swap",
 })
 
+// Google tag / Tag Manager container for SITLINE (GA4 + click events). Skipped on staging so test
+// traffic never reaches analytics. Override with NEXT_PUBLIC_GTM_ID if the container changes.
+const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || "GTM-53JHHMDJ"
+
 export const metadata: Metadata = {
   metadataBase: new URL(getBaseURL()),
   title: "SITLINE | Furniture. Seating. Interiors.",
@@ -45,6 +50,11 @@ export default function RootLayout(props: { children: React.ReactNode }) {
       className={`${sans.variable} ${mono.variable} ${serif.variable} ${poppins.variable}`}
     >
       <body>
+        {!IS_STAGING && GTM_ID ? (
+          <Script id="gtm" strategy="afterInteractive">
+            {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');`}
+          </Script>
+        ) : null}
         <main className="relative">{props.children}</main>
       </body>
     </html>
